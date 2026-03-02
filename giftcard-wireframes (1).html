@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Card — Complete Flow Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page:#0A0A0F; --bg-screen:#13131A; --bg-card:#1C1C26;
+    --bg-input:#17171F; --border:rgba(255,255,255,0.07);
+    --text:#FFFFFF; --muted:#6B6B82; --subtle:#2A2A3A;
+    --accent:#6C5CE7; --accent-dim:rgba(108,92,231,0.14);
+    --green:#00C48C; --green-dim:rgba(0,196,140,0.12);
+    --yellow:#FFD166; --yellow-dim:rgba(255,209,102,0.1);
+    --red:#FF6B6B; --red-dim:rgba(255,107,107,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Sora',sans-serif;background:var(--bg-page);min-height:100vh;padding:40px 24px 80px;color:var(--text)}
+
+  /* PAGE HEADER */
+  .page-header{text-align:center;margin-bottom:20px}
+  .badge{display:inline-block;background:var(--accent-dim);color:var(--accent);font-size:0.65rem;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:0.08em;text-transform:uppercase;border:1px solid rgba(108,92,231,0.25)}
+  .page-header h1{font-size:1.1rem;font-weight:600}
+  .page-header p{font-size:0.78rem;color:var(--muted);margin-top:4px}
+
+  /* FLOW LABEL */
+  .flow-section{margin-bottom:40px}
+  .flow-title{font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .flow-num{background:var(--accent);color:white;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;flex-shrink:0}
+  .flow-arrow{color:var(--muted);font-size:1rem;align-self:flex-end;margin-bottom:8px;flex-shrink:0}
+
+  /* SCREENS ROW */
+  .screens-row{display:flex;gap:28px;align-items:flex-start;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .screens-row::-webkit-scrollbar{display:none}
+  .screen-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+  .screen-label{font-size:0.62rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);text-align:center;max-width:160px}
+
+  /* PHONE */
+  .phone{width:200px;height:420px;background:var(--bg-screen);border-radius:28px;border:1.5px solid rgba(255,255,255,0.09);overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,0.02),0 16px 40px rgba(0,0,0,0.5);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s}
+  .phone:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(108,92,231,0.3),0 20px 50px rgba(0,0,0,0.6)}
+  .phone.expanded{width:340px;height:700px;border-radius:36px;cursor:default;transform:none}
+  .phone::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:18px;background:var(--bg-screen);border-bottom-left-radius:10px;border-bottom-right-radius:10px;border-bottom:1.5px solid rgba(255,255,255,0.07);border-left:1.5px solid rgba(255,255,255,0.07);border-right:1.5px solid rgba(255,255,255,0.07);z-index:10}
+  .phone.expanded::before{width:110px;height:24px}
+
+  .screen-inner{width:100%;height:100%;overflow-y:auto;scrollbar-width:none;transform-origin:top left;display:flex;flex-direction:column}
+  .screen-inner::-webkit-scrollbar{display:none}
+
+  /* STATUS BAR */
+  .sb{display:flex;justify-content:space-between;padding:22px 14px 4px;font-size:0.5rem;font-weight:600;flex-shrink:0}
+  .phone.expanded .sb{padding:30px 20px 4px;font-size:0.65rem}
+
+  /* NAV */
+  .nh{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 8px;flex-shrink:0}
+  .phone.expanded .nh{padding:6px 18px 10px}
+  .nb{width:24px;height:24px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.6rem;cursor:pointer;color:var(--text);flex-shrink:0}
+  .phone.expanded .nb{width:32px;height:32px;font-size:0.8rem}
+  .nt{font-size:0.62rem;font-weight:600}
+  .phone.expanded .nt{font-size:0.9rem}
+  .nr{font-size:0.5rem;color:var(--accent);cursor:pointer}
+  .phone.expanded .nr{font-size:0.72rem}
+
+  /* TABS */
+  .tabs{display:flex;background:var(--bg-card);border-radius:8px;padding:2px;margin:0 10px 8px;flex-shrink:0;border:1px solid var(--border)}
+  .phone.expanded .tabs{border-radius:10px;padding:3px;margin:0 16px 12px}
+  .tab{flex:1;text-align:center;padding:5px;font-size:0.5rem;font-weight:500;color:var(--muted);border-radius:6px;cursor:pointer;border:none;background:none;font-family:'Sora',sans-serif}
+  .phone.expanded .tab{padding:7px;font-size:0.72rem;border-radius:8px}
+  .tab.active{background:var(--accent);color:white;font-weight:600}
+
+  /* CONTENT */
+  .content{flex:1;padding:0 10px 60px;overflow-y:auto;scrollbar-width:none}
+  .content::-webkit-scrollbar{display:none}
+  .phone.expanded .content{padding:0 16px 80px}
+
+  /* SECTION LABEL */
+  .sl{font-size:0.45rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin:10px 0 6px}
+  .phone.expanded .sl{font-size:0.62rem;margin:14px 0 8px}
+
+  /* BOTTOM NAV */
+  .bnav{position:absolute;bottom:0;left:0;right:0;height:46px;background:var(--bg-card);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 4px 8px}
+  .phone.expanded .bnav{height:70px;padding:0 8px 14px}
+  .ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 8px;border-radius:8px;background:none;border:none}
+  .phone.expanded .ni{padding:6px 12px;border-radius:10px;gap:3px}
+  .ni.active{background:var(--accent-dim)}
+  .ni-ico{font-size:0.7rem}
+  .phone.expanded .ni-ico{font-size:1rem}
+  .ni-txt{font-size:0.38rem;font-weight:500;color:var(--muted)}
+  .phone.expanded .ni-txt{font-size:0.55rem}
+  .ni.active .ni-txt{color:var(--accent)}
+
+  /* ── COMPONENTS ── */
+  /* Balance card */
+  .bal-card{background:linear-gradient(135deg,#6C5CE7,#4834C4);border-radius:12px;padding:14px;margin-bottom:8px;position:relative;overflow:hidden}
+  .phone.expanded .bal-card{border-radius:18px;padding:20px;margin-bottom:10px}
+  .bal-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.06)}
+  .bal-lbl{font-size:0.42rem;opacity:0.7;margin-bottom:2px}
+  .phone.expanded .bal-lbl{font-size:0.62rem;margin-bottom:4px}
+  .bal-amt{font-size:1rem;font-weight:700;letter-spacing:-0.02em}
+  .phone.expanded .bal-amt{font-size:1.8rem}
+  .bal-cur{font-size:0.4rem;opacity:0.6;margin-top:1px}
+  .phone.expanded .bal-cur{font-size:0.62rem;margin-top:2px}
+  .bal-foot{display:flex;justify-content:space-between;margin-top:8px}
+  .phone.expanded .bal-foot{margin-top:14px}
+  .bal-tag{font-size:0.38rem;background:rgba(255,255,255,0.14);padding:2px 7px;border-radius:20px}
+  .phone.expanded .bal-tag{font-size:0.58rem;padding:3px 10px}
+  .bal-kyc{font-size:0.38rem;opacity:0.7}
+  .phone.expanded .bal-kyc{font-size:0.58rem}
+
+  /* Quick actions */
+  .qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+  .phone.expanded .qa-grid{gap:8px;margin-bottom:10px}
+  .qa{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+  .phone.expanded .qa{border-radius:12px;padding:10px 6px;gap:5px}
+  .qa-ico{font-size:0.7rem}
+  .phone.expanded .qa-ico{font-size:1rem}
+  .qa-lbl{font-size:0.35rem;font-weight:500;color:var(--muted);text-align:center}
+  .phone.expanded .qa-lbl{font-size:0.55rem}
+
+  /* Rate ticker */
+  .rate-tick{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .phone.expanded .rate-tick{border-radius:12px;padding:11px 14px;margin-bottom:10px}
+  .rt-lbl{font-size:0.42rem;color:var(--muted)}
+  .phone.expanded .rt-lbl{font-size:0.62rem}
+  .rt-rates{display:flex;gap:8px}
+  .phone.expanded .rt-rates{gap:12px}
+  .rt-item{text-align:right}
+  .rt-cur{font-size:0.35rem;color:var(--muted)}
+  .phone.expanded .rt-cur{font-size:0.55rem}
+  .rt-val{font-size:0.45rem;font-weight:600;color:var(--green)}
+  .phone.expanded .rt-val{font-size:0.72rem}
+
+  /* TX item */
+  .tx{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .phone.expanded .tx{gap:10px;padding:9px 0}
+  .tx-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0}
+  .phone.expanded .tx-ico{width:34px;height:34px;border-radius:10px;font-size:0.9rem}
+  .tx-ico.in{background:var(--green-dim)} .tx-ico.out{background:var(--accent-dim)} .tx-ico.pend{background:var(--yellow-dim)}
+  .tx-name{font-size:0.42rem;font-weight:500}
+  .phone.expanded .tx-name{font-size:0.75rem}
+  .tx-date{font-size:0.35rem;color:var(--muted);margin-top:1px}
+  .phone.expanded .tx-date{font-size:0.6rem;margin-top:2px}
+  .tx-amt{font-size:0.42rem;font-weight:600;white-space:nowrap}
+  .phone.expanded .tx-amt{font-size:0.78rem}
+  .tx-amt.pos{color:var(--green)} .tx-amt.neg{color:var(--text)} .tx-amt.pend{color:var(--yellow)}
+  .tx-st{font-size:0.32rem;color:var(--muted);text-align:right;margin-top:1px}
+  .phone.expanded .tx-st{font-size:0.55rem;margin-top:2px}
+
+  /* Search */
+  .search{display:flex;align-items:center;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;margin-bottom:8px}
+  .phone.expanded .search{border-radius:10px;padding:10px 14px;margin-bottom:10px;gap:8px}
+  .search-ico{font-size:0.55rem;color:var(--muted)}
+  .phone.expanded .search-ico{font-size:0.82rem}
+  .search-txt{font-size:0.42rem;color:var(--muted)}
+  .phone.expanded .search-txt{font-size:0.78rem}
+
+  /* Chips */
+  .chips{display:flex;gap:5px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .phone.expanded .chips{gap:7px;margin-bottom:10px}
+  .chip{white-space:nowrap;font-size:0.38rem;font-weight:500;padding:4px 8px;border-radius:20px;border:1px solid var(--border);color:var(--muted);background:var(--bg-card);cursor:pointer;flex-shrink:0;font-family:'Sora',sans-serif}
+  .phone.expanded .chip{font-size:0.62rem;padding:5px 12px}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:white}
+
+  /* GC grid */
+  .gc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+  .phone.expanded .gc-grid{gap:8px;margin-bottom:10px}
+  .gc{background:var(--bg-card);border:1.5px solid var(--border);border-radius:8px;padding:8px;cursor:pointer}
+  .phone.expanded .gc{border-radius:12px;padding:12px}
+  .gc.sel{border-color:var(--accent);background:var(--accent-dim)}
+  .gc-logo{width:20px;height:20px;border-radius:5px;background:var(--bg-input);display:flex;align-items:center;justify-content:center;font-size:0.6rem;margin-bottom:4px}
+  .phone.expanded .gc-logo{width:30px;height:30px;border-radius:8px;font-size:0.9rem;margin-bottom:6px}
+  .gc-name{font-size:0.42rem;font-weight:600}
+  .phone.expanded .gc-name{font-size:0.72rem}
+  .gc-rate{font-size:0.35rem;color:var(--green);margin-top:1px}
+  .phone.expanded .gc-rate{font-size:0.6rem;margin-top:2px}
+  .gc-cat{font-size:0.32rem;color:var(--muted);margin-top:1px}
+  .phone.expanded .gc-cat{font-size:0.55rem;margin-top:1px}
+
+  /* Amount grid */
+  .amt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+  .phone.expanded .amt-grid{gap:6px;margin-bottom:10px}
+  .amt{text-align:center;padding:5px;border-radius:6px;border:1px solid var(--border);font-size:0.4rem;font-weight:500;color:var(--muted);cursor:pointer;background:var(--bg-card);font-family:'Sora',sans-serif}
+  .phone.expanded .amt{padding:8px;border-radius:9px;font-size:0.72rem}
+  .amt.sel{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+
+  /* Banners */
+  .green-ban{background:var(--green-dim);border:1px solid rgba(0,196,140,0.18);border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .phone.expanded .green-ban{border-radius:10px;padding:10px 14px;margin-bottom:10px}
+  .yellow-ban{background:var(--yellow-dim);border:1px solid rgba(255,209,102,0.18);border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .phone.expanded .yellow-ban{border-radius:10px;padding:10px 14px;margin-bottom:10px}
+  .ban-lbl{font-size:0.4rem}
+  .phone.expanded .ban-lbl{font-size:0.65rem}
+  .ban-lbl.g{color:var(--green)} .ban-lbl.y{color:var(--yellow)}
+  .ban-val{font-size:0.45rem;font-weight:700}
+  .phone.expanded .ban-val{font-size:0.82rem}
+  .ban-val.g{color:var(--green)} .ban-val.y{color:var(--yellow)}
+
+  /* Summary */
+  .summ{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px}
+  .phone.expanded .summ{border-radius:12px;padding:12px;margin-bottom:10px}
+  .sr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border);font-size:0.4rem}
+  .phone.expanded .sr{padding:6px 0;font-size:0.72rem}
+  .sr:last-child{border-bottom:none}
+  .sk{color:var(--muted)} .sv{font-weight:600}
+  .sv.g{color:var(--green)} .sv.a{color:var(--accent)} .sv.y{color:var(--yellow)}
+
+  /* CTA */
+  .cta{width:100%;background:var(--accent);color:white;border:none;border-radius:8px;padding:9px;font-family:'Sora',sans-serif;font-size:0.5rem;font-weight:600;cursor:pointer;margin-top:4px}
+  .phone.expanded .cta{border-radius:12px;padding:14px;font-size:0.85rem;margin-top:6px}
+  .cta.ghost{background:transparent;border:1.5px solid var(--accent);color:var(--accent);margin-top:4px}
+
+  /* Form */
+  .fl{font-size:0.38rem;font-weight:600;color:var(--muted);margin-bottom:3px;display:block;text-transform:uppercase;letter-spacing:0.06em}
+  .phone.expanded .fl{font-size:0.6rem;margin-bottom:5px}
+  .fg{margin-bottom:8px}
+  .phone.expanded .fg{margin-bottom:12px}
+  .fi{width:100%;background:var(--bg-input);border:1.5px solid var(--border);border-radius:7px;padding:7px 10px;font-size:0.4rem;color:var(--text);font-family:'Sora',sans-serif}
+  .phone.expanded .fi{border-radius:10px;padding:10px 14px;font-size:0.78rem}
+  .fi.filled{border-color:var(--accent)}
+  .fh{font-size:0.32rem;color:var(--muted);margin-top:3px}
+  .phone.expanded .fh{font-size:0.58rem;margin-top:4px}
+  .ir{position:relative}
+  .it{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:0.32rem;font-weight:600;color:var(--accent);background:var(--accent-dim);padding:2px 5px;border-radius:4px}
+  .phone.expanded .it{right:12px;font-size:0.55rem;padding:3px 7px;border-radius:5px}
+
+  /* Upload */
+  .upload{border:1.5px dashed var(--subtle);border-radius:8px;padding:12px;text-align:center;background:var(--bg-card);margin-bottom:8px}
+  .phone.expanded .upload{border-radius:12px;padding:18px;margin-bottom:10px}
+  .up-ico{font-size:0.9rem;margin-bottom:3px}
+  .phone.expanded .up-ico{font-size:1.3rem;margin-bottom:5px}
+  .up-txt{font-size:0.4rem;font-weight:500}
+  .phone.expanded .up-txt{font-size:0.72rem}
+  .up-hint{font-size:0.32rem;color:var(--muted);margin-top:2px}
+  .phone.expanded .up-hint{font-size:0.58rem;margin-top:3px}
+
+  /* Status screen components */
+  .status-center{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 10px;text-align:center}
+  .phone.expanded .status-center{padding:30px 16px}
+  .status-icon{font-size:2rem;margin-bottom:8px}
+  .phone.expanded .status-icon{font-size:3rem;margin-bottom:12px}
+  .status-title{font-size:0.6rem;font-weight:700;margin-bottom:4px}
+  .phone.expanded .status-title{font-size:1rem;margin-bottom:6px}
+  .status-sub{font-size:0.38rem;color:var(--muted);line-height:1.5;max-width:120px}
+  .phone.expanded .status-sub{font-size:0.65rem;max-width:200px}
+
+  /* Progress steps */
+  .steps{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0}
+  .phone.expanded .steps{gap:6px;margin:12px 0}
+  .step{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .phone.expanded .step{gap:3px}
+  .step-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.4rem;font-weight:700;border:1.5px solid var(--border)}
+  .phone.expanded .step-dot{width:28px;height:28px;font-size:0.6rem}
+  .step-dot.done{background:var(--green);border-color:var(--green);color:white}
+  .step-dot.active{background:var(--accent);border-color:var(--accent);color:white}
+  .step-dot.idle{background:var(--bg-card);color:var(--muted)}
+  .step-lbl{font-size:0.3rem;color:var(--muted);text-align:center;max-width:30px}
+  .phone.expanded .step-lbl{font-size:0.5rem;max-width:50px}
+  .step-line{width:16px;height:1.5px;background:var(--border);margin-bottom:12px;flex-shrink:0}
+  .phone.expanded .step-line{width:24px}
+  .step-line.done{background:var(--green)}
+
+  /* Pill status */
+  .status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:0.38rem;font-weight:600;margin-bottom:8px}
+  .phone.expanded .status-pill{padding:5px 14px;font-size:0.62rem;margin-bottom:12px;gap:6px}
+  .status-pill.pending{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(255,209,102,0.2)}
+  .status-pill.success{background:var(--green-dim);color:var(--green);border:1px solid rgba(0,196,140,0.2)}
+  .status-pill.review{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(108,92,231,0.2)}
+
+  /* History filter row */
+  .hist-filter{display:flex;gap:4px;margin-bottom:8px}
+  .phone.expanded .hist-filter{gap:6px;margin-bottom:10px}
+  .hf{font-size:0.35rem;font-weight:500;padding:3px 8px;border-radius:20px;border:1px solid var(--border);color:var(--muted);background:var(--bg-card);cursor:pointer;white-space:nowrap;font-family:'Sora',sans-serif}
+  .phone.expanded .hf{font-size:0.6rem;padding:5px 12px}
+  .hf.active{background:var(--accent);border-color:var(--accent);color:white}
+
+  /* Success big */
+  .success-ring{width:50px;height:50px;border-radius:50%;background:var(--green-dim);border:2px solid rgba(0,196,140,0.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 8px}
+  .phone.expanded .success-ring{width:80px;height:80px;font-size:2.2rem;margin:0 auto 14px;border-width:3px}
+
+  .divider{height:6px;background:rgba(0,0,0,0.25);margin:6px -10px}
+  .phone.expanded .divider{height:8px;margin:8px -16px}
+  .footnote{font-size:0.32rem;color:var(--muted);text-align:center;margin-top:6px;line-height:1.5}
+  .phone.expanded .footnote{font-size:0.58rem;margin-top:8px}
+
+  /* EXPAND HINT */
+  .expand-hint{font-size:0.55rem;color:var(--accent);text-align:center;opacity:0.6}
+
+  /* LEGEND */
+  .legend{max-width:1100px;margin:48px auto 0;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .legend h3{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:16px}
+  .legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .leg{display:flex;gap:8px}
+  .leg-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0}
+  .leg-txt{font-size:0.72rem;color:var(--muted);line-height:1.55}
+  .leg-txt strong{color:var(--text)}
+
+  /* MODAL OVERLAY */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+  .modal-overlay.open{display:flex}
+  .modal-phone{position:relative}
+  .modal-close{position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);color:var(--text);font-size:0.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">Complete Flow · Medium Fidelity · NGN Market</div>
+  <h1>Gift Card Feature — Full User Flow</h1>
+  <p>Click any screen to expand · 9 screens covering the complete journey</p>
+</div>
+
+<!-- ═══ FLOW 1: ENTRY ═══ -->
+<div class="flow-section">
+  <div class="flow-title"><div class="flow-num">1</div> Entry Point — Wallet Home</div>
+  <div class="screens-row">
+
+    <!-- Wallet Home -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-wallet')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div style="padding:2px 10px 0;flex-shrink:0">
+            <div style="font-size:0.38rem;color:var(--muted)">Good morning,</div>
+            <div style="font-size:0.6rem;font-weight:600;margin-bottom:6px">Adaeze 👋</div>
+          </div>
+          <div class="content">
+            <div class="bal-card">
+              <div class="bal-lbl">Total Balance</div>
+              <div class="bal-amt">₦124,500</div>
+              <div class="bal-cur">Nigerian Naira · NGN</div>
+              <div class="bal-foot"><div class="bal-tag">Acct ••••4521</div><div class="bal-kyc">✓ KYC Verified</div></div>
+            </div>
+            <div class="sl">Quick Actions</div>
+            <div class="qa-grid">
+              <div class="qa"><span class="qa-ico">🎁</span><span class="qa-lbl">Buy Card</span></div>
+              <div class="qa"><span class="qa-ico">💸</span><span class="qa-lbl">Sell Card</span></div>
+              <div class="qa"><span class="qa-ico">↗️</span><span class="qa-lbl">Send</span></div>
+              <div class="qa"><span class="qa-ico">↙️</span><span class="qa-lbl">Receive</span></div>
+            </div>
+            <div class="sl">Live Rates</div>
+            <div class="rate-tick">
+              <span class="rt-lbl">Gift Card Rates</span>
+              <div class="rt-rates">
+                <div class="rt-item"><div class="rt-cur">Amazon</div><div class="rt-val">₦900/$</div></div>
+                <div class="rt-item"><div class="rt-cur">iTunes</div><div class="rt-val">₦870/$</div></div>
+              </div>
+            </div>
+            <div class="sl">Recent Activity</div>
+            <div class="tx"><div class="tx-ico in">🎁</div><div style="flex:1"><div class="tx-name">Amazon Card Sold</div><div class="tx-date">Today · 10:32 AM</div></div><div><div class="tx-amt pos">+₦45,000</div><div class="tx-st">Completed</div></div></div>
+            <div class="tx"><div class="tx-ico out">🛍️</div><div style="flex:1"><div class="tx-name">iTunes Card Bought</div><div class="tx-date">Yesterday</div></div><div><div class="tx-amt neg">−₦18,500</div><div class="tx-st">Completed</div></div></div>
+          </div>
+          <div class="bnav">
+            <button class="ni active"><span class="ni-ico">👛</span><span class="ni-txt">Wallet</span></button>
+            <button class="ni"><span class="ni-ico">🎁</span><span class="ni-txt">Cards</span></button>
+            <button class="ni"><span class="ni-ico">↔️</span><span class="ni-txt">Exchange</span></button>
+            <button class="ni"><span class="ni-ico">👤</span><span class="ni-txt">Profile</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Wallet Home</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <!-- Gift Card Home -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-gc-home')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Gift Cards</div><div class="nr">History</div></div>
+          <div class="tabs">
+            <button class="tab active">Buy</button>
+            <button class="tab">Sell</button>
+          </div>
+          <div class="content">
+            <div class="search"><span class="search-ico">🔍</span><span class="search-txt">Search gift cards…</span></div>
+            <div class="chips">
+              <div class="chip active">All</div><div class="chip">Shopping</div><div class="chip">Gaming</div><div class="chip">Streaming</div>
+            </div>
+            <div class="sl">Popular Cards</div>
+            <div class="gc-grid">
+              <div class="gc sel"><div class="gc-logo">🛍️</div><div class="gc-name">Amazon</div><div class="gc-rate">₦900/$</div></div>
+              <div class="gc"><div class="gc-logo">🎵</div><div class="gc-name">iTunes</div><div class="gc-rate">₦870/$</div></div>
+              <div class="gc"><div class="gc-logo">🎮</div><div class="gc-name">Steam</div><div class="gc-rate">₦850/$</div></div>
+              <div class="gc"><div class="gc-logo">🎬</div><div class="gc-name">Netflix</div><div class="gc-rate">₦880/$</div></div>
+            </div>
+          </div>
+          <div class="bnav">
+            <button class="ni"><span class="ni-ico">👛</span><span class="ni-txt">Wallet</span></button>
+            <button class="ni active"><span class="ni-ico">🎁</span><span class="ni-txt">Cards</span></button>
+            <button class="ni"><span class="ni-ico">↔️</span><span class="ni-txt">Exchange</span></button>
+            <button class="ni"><span class="ni-ico">👤</span><span class="ni-txt">Profile</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Gift Card Home</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ FLOW 2: BUY ═══ -->
+<div class="flow-section">
+  <div class="flow-title"><div class="flow-num">2</div> Buy Flow — Select → Confirm → Success</div>
+  <div class="screens-row">
+
+    <!-- Buy: Select Amount -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-buy')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Buy Gift Card</div><div style="width:24px"></div></div>
+          <div class="content">
+            <div class="gc-grid" style="margin-bottom:6px">
+              <div class="gc sel"><div class="gc-logo">🛍️</div><div class="gc-name">Amazon</div><div class="gc-rate">₦900/$</div></div>
+              <div class="gc"><div class="gc-logo">🎵</div><div class="gc-name">iTunes</div><div class="gc-rate">₦870/$</div></div>
+            </div>
+            <div class="sl">Select Amount</div>
+            <div class="amt-grid">
+              <div class="amt">$25</div><div class="amt sel">$50</div><div class="amt">$100</div>
+              <div class="amt">$150</div><div class="amt">$200</div><div class="amt">Custom</div>
+            </div>
+            <div class="green-ban"><span class="ban-lbl g">You pay</span><span class="ban-val g">$50 = ₦45,000</span></div>
+            <div class="summ">
+              <div class="sr"><span class="sk">Card</span><span class="sv">Amazon · $50</span></div>
+              <div class="sr"><span class="sk">Rate</span><span class="sv">₦900/$1</span></div>
+              <div class="sr"><span class="sk">Total</span><span class="sv a">₦45,000</span></div>
+            </div>
+            <button class="cta">Proceed to Payment</button>
+          </div>
+          <div class="bnav">
+            <button class="ni"><span class="ni-ico">👛</span><span class="ni-txt">Wallet</span></button>
+            <button class="ni active"><span class="ni-ico">🎁</span><span class="ni-txt">Cards</span></button>
+            <button class="ni"><span class="ni-ico">↔️</span><span class="ni-txt">Exchange</span></button>
+            <button class="ni"><span class="ni-ico">👤</span><span class="ni-txt">Profile</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Select Card & Amount</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <!-- Buy: Confirm -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-buy-confirm')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Confirm Purchase</div><div style="width:24px"></div></div>
+          <div class="content">
+            <div style="text-align:center;padding:8px 0 10px">
+              <div style="font-size:0.65rem;font-weight:700">Amazon · $50</div>
+              <div style="font-size:0.38rem;color:var(--muted);margin-top:2px">Review your order before payment</div>
+            </div>
+            <div class="summ">
+              <div class="sr"><span class="sk">Card Brand</span><span class="sv">Amazon</span></div>
+              <div class="sr"><span class="sk">Card Value</span><span class="sv">$50 USD</span></div>
+              <div class="sr"><span class="sk">Exchange Rate</span><span class="sv">₦900 / $1</span></div>
+              <div class="sr"><span class="sk">Service Fee</span><span class="sv">₦0</span></div>
+              <div class="sr"><span class="sk">Total Deducted</span><span class="sv a">₦45,000</span></div>
+            </div>
+            <div class="summ">
+              <div class="sr"><span class="sk">Pay From</span><span class="sv">NGN Wallet</span></div>
+              <div class="sr"><span class="sk">Balance After</span><span class="sv">₦79,500</span></div>
+            </div>
+            <div style="font-size:0.32rem;color:var(--muted);text-align:center;margin-bottom:6px;line-height:1.5">Card code will be delivered instantly to your email and in-app</div>
+            <button class="cta">Confirm & Pay ₦45,000</button>
+            <button class="cta ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Order Confirmation</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <!-- Buy: Success -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-buy-success')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:20px">
+            <div class="success-ring">✓</div>
+            <div style="font-size:0.6rem;font-weight:700;margin-bottom:3px">Purchase Successful!</div>
+            <div style="font-size:0.35rem;color:var(--muted);text-align:center;max-width:120px;margin-bottom:10px;line-height:1.5">Your Amazon $50 gift card is ready to use</div>
+            <div class="summ" style="width:100%">
+              <div class="sr"><span class="sk">Card Code</span><span class="sv" style="font-family:monospace;font-size:0.42rem;color:var(--accent)">A3X9-K7M2-P4N1</span></div>
+              <div class="sr"><span class="sk">PIN</span><span class="sv" style="font-family:monospace">1234</span></div>
+              <div class="sr"><span class="sk">Amount</span><span class="sv">$50 USD</span></div>
+              <div class="sr"><span class="sk">Expires</span><span class="sv">Dec 2027</span></div>
+            </div>
+            <button class="cta" style="margin-bottom:4px">Copy Card Code</button>
+            <button class="cta ghost">Share Card</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Buy Success</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ FLOW 3: SELL ═══ -->
+<div class="flow-section">
+  <div class="flow-title"><div class="flow-num">3</div> Sell Flow — Submit → Verification → Credited</div>
+  <div class="screens-row">
+
+    <!-- Sell: Form -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-sell')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Gift Cards</div><div style="width:24px"></div></div>
+          <div class="tabs"><button class="tab">Buy</button><button class="tab active">Sell</button></div>
+          <div class="content">
+            <div class="fg">
+              <label class="fl">Select Card Type</label>
+              <div class="gc-grid" style="margin-bottom:0">
+                <div class="gc sel"><div class="gc-logo">🛍️</div><div class="gc-name">Amazon</div><div class="gc-rate">We pay ₦870/$</div></div>
+                <div class="gc"><div class="gc-logo">🎵</div><div class="gc-name">iTunes</div><div class="gc-rate">We pay ₦840/$</div></div>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl">Card Value (USD)</label>
+              <div class="ir"><input class="fi filled" type="text" value="100" readonly><span class="it">USD</span></div>
+              <div class="fh">Enter face value printed on card</div>
+            </div>
+            <div class="fg">
+              <label class="fl">Redemption Code</label>
+              <input class="fi" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" readonly>
+            </div>
+            <div class="upload"><div class="up-ico">📷</div><div class="up-txt">Upload card photo</div><div class="up-hint">Optional · JPG/PNG · Max 5MB</div></div>
+            <div class="yellow-ban"><span class="ban-lbl y">You receive</span><span class="ban-val y">$100→₦87,000</span></div>
+            <button class="cta">Submit Card for Review</button>
+            <div class="footnote">Funds credited after verification · ~5 mins</div>
+          </div>
+          <div class="bnav">
+            <button class="ni"><span class="ni-ico">👛</span><span class="ni-txt">Wallet</span></button>
+            <button class="ni active"><span class="ni-ico">🎁</span><span class="ni-txt">Cards</span></button>
+            <button class="ni"><span class="ni-ico">↔️</span><span class="ni-txt">Exchange</span></button>
+            <button class="ni"><span class="ni-ico">👤</span><span class="ni-txt">Profile</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Sell — Submit Form</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <!-- Verification Status -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-verify')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Card Status</div><div style="width:24px"></div></div>
+          <div class="content">
+            <div class="status-center">
+              <div class="status-icon">🔍</div>
+              <div class="status-pill review">● Under Review</div>
+              <div class="status-title">Verifying Your Card</div>
+              <div class="status-sub">Our team is verifying your Amazon $100 gift card</div>
+            </div>
+            <div class="steps">
+              <div class="step"><div class="step-dot done">✓</div><div class="step-lbl">Submitted</div></div>
+              <div class="step-line done"></div>
+              <div class="step"><div class="step-dot active">2</div><div class="step-lbl">Review</div></div>
+              <div class="step-line"></div>
+              <div class="step"><div class="step-dot idle">3</div><div class="step-lbl">Credited</div></div>
+            </div>
+            <div class="summ">
+              <div class="sr"><span class="sk">Card</span><span class="sv">Amazon · $100</span></div>
+              <div class="sr"><span class="sk">Submitted</span><span class="sv">9:41 AM</span></div>
+              <div class="sr"><span class="sk">Est. Payout</span><span class="sv y">₦87,000</span></div>
+              <div class="sr"><span class="sk">Status</span><span class="sv" style="color:var(--accent)">Under Review</span></div>
+            </div>
+            <div class="footnote">Average verification time: 3–5 minutes.<br>We'll notify you once funds are credited.</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Verification Status</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <!-- Credited -->
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-credited')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Card Status</div><div style="width:24px"></div></div>
+          <div class="content">
+            <div class="status-center">
+              <div class="success-ring">✓</div>
+              <div class="status-pill success">● Funds Credited</div>
+              <div class="status-title">₦87,000 Added!</div>
+              <div class="status-sub">Your wallet has been credited successfully</div>
+            </div>
+            <div class="steps">
+              <div class="step"><div class="step-dot done">✓</div><div class="step-lbl">Submitted</div></div>
+              <div class="step-line done"></div>
+              <div class="step"><div class="step-dot done">✓</div><div class="step-lbl">Verified</div></div>
+              <div class="step-line done"></div>
+              <div class="step"><div class="step-dot done">✓</div><div class="step-lbl">Credited</div></div>
+            </div>
+            <div class="summ">
+              <div class="sr"><span class="sk">Card</span><span class="sv">Amazon · $100</span></div>
+              <div class="sr"><span class="sk">Rate Applied</span><span class="sv">₦870/$1</span></div>
+              <div class="sr"><span class="sk">Amount Credited</span><span class="sv g">₦87,000</span></div>
+              <div class="sr"><span class="sk">New Balance</span><span class="sv">₦211,500</span></div>
+            </div>
+            <button class="cta">Back to Wallet</button>
+            <button class="cta ghost">Sell Another Card</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Funds Credited</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ FLOW 4: HISTORY ═══ -->
+<div class="flow-section">
+  <div class="flow-title"><div class="flow-num">4</div> Transaction History</div>
+  <div class="screens-row">
+    <div class="screen-wrap">
+      <div class="phone" onclick="expand('modal-history')">
+        <div class="screen-inner">
+          <div class="sb"><span>9:41</span><span>📶🔋</span></div>
+          <div class="nh"><div class="nb">←</div><div class="nt">Card History</div><div class="nr">Export</div></div>
+          <div class="content">
+            <div class="hist-filter">
+              <div class="hf active">All</div>
+              <div class="hf">Bought</div>
+              <div class="hf">Sold</div>
+              <div class="hf">Pending</div>
+            </div>
+            <div class="sl">December 2024</div>
+            <div class="tx"><div class="tx-ico in">🎁</div><div style="flex:1"><div class="tx-name">Amazon $100 — Sold</div><div class="tx-date">Today · 9:41 AM</div></div><div><div class="tx-amt pos">+₦87,000</div><div class="tx-st">Completed</div></div></div>
+            <div class="tx"><div class="tx-ico out">🛍️</div><div style="flex:1"><div class="tx-name">Amazon $50 — Bought</div><div class="tx-date">Today · 9:20 AM</div></div><div><div class="tx-amt neg">−₦45,000</div><div class="tx-st">Completed</div></div></div>
+            <div class="tx"><div class="tx-ico pend">⏳</div><div style="flex:1"><div class="tx-name">Steam $50 — Sold</div><div class="tx-date">Dec 29 · 4:10 PM</div></div><div><div class="tx-amt pend">₦42,500</div><div class="tx-st">Pending</div></div></div>
+            <div class="tx"><div class="tx-ico in">🎁</div><div style="flex:1"><div class="tx-name">iTunes $25 — Sold</div><div class="tx-date">Dec 28 · 11:05 AM</div></div><div><div class="tx-amt pos">+₦21,000</div><div class="tx-st">Completed</div></div></div>
+            <div class="tx"><div class="tx-ico out">🛍️</div><div style="flex:1"><div class="tx-name">Netflix $50 — Bought</div><div class="tx-date">Dec 27 · 2:30 PM</div></div><div><div class="tx-amt neg">−₦44,000</div><div class="tx-st">Completed</div></div></div>
+            <div class="sl">November 2024</div>
+            <div class="tx"><div class="tx-ico in">🎁</div><div style="flex:1"><div class="tx-name">Amazon $200 — Sold</div><div class="tx-date">Nov 30 · 8:00 AM</div></div><div><div class="tx-amt pos">+₦174,000</div><div class="tx-st">Completed</div></div></div>
+          </div>
+          <div class="bnav">
+            <button class="ni"><span class="ni-ico">👛</span><span class="ni-txt">Wallet</span></button>
+            <button class="ni active"><span class="ni-ico">🎁</span><span class="ni-txt">Cards</span></button>
+            <button class="ni"><span class="ni-ico">↔️</span><span class="ni-txt">Exchange</span></button>
+            <button class="ni"><span class="ni-ico">👤</span><span class="ni-txt">Profile</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Transaction History</div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-phone" id="modal-content">
+    <button class="modal-close" onclick="closeAllModals()">✕</button>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <h3>Design & Dev Handoff Notes</h3>
+  <div class="legend-grid">
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>KYC Gate</strong> — The Gift Cards tab must be locked for unverified users. Show an "Upgrade Account" prompt. Never surface rates to unverified users.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>Buy vs Sell Rates</strong> — Buy rate (user pays) is always higher than sell rate (user receives). Display both clearly. Never show the same rate for both flows.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>Card Code Delivery</strong> — On buy success, card code must appear in-app AND be sent to user's registered email simultaneously.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>Verification States</strong> — Sell flow has 3 states: Submitted → Under Review → Credited. Push notification required on state change.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>Live Rate Refresh</strong> — Rates on wallet home and gift card screens should refresh every 60s. Show "Last updated X mins ago" timestamp.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>Error States Needed</strong> — Invalid code, expired card, duplicate submission, unsupported card, insufficient balance. Each needs its own screen — not wireframed here.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>History Filters</strong> — All / Bought / Sold / Pending. Default to All. Export should generate a PDF or CSV of transactions.</div></div>
+    <div class="leg"><div class="leg-dot"></div><div class="leg-txt"><strong>Wallet Integration</strong> — Sold card proceeds credit NGN wallet instantly post-verification. Bank withdrawal is a secondary action from Wallet screen.</div></div>
+  </div>
+</div>
+
+<script>
+const modals = {
+  'modal-wallet': document.querySelector('[onclick="expand(\'modal-wallet\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-gc-home': document.querySelector('[onclick="expand(\'modal-gc-home\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-buy': document.querySelector('[onclick="expand(\'modal-buy\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-buy-confirm': document.querySelector('[onclick="expand(\'modal-buy-confirm\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-buy-success': document.querySelector('[onclick="expand(\'modal-buy-success\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-sell': document.querySelector('[onclick="expand(\'modal-sell\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-verify': document.querySelector('[onclick="expand(\'modal-verify\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-credited': document.querySelector('[onclick="expand(\'modal-credited\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+  'modal-history': document.querySelector('[onclick="expand(\'modal-history\')"]').closest('.screen-wrap').querySelector('.phone').innerHTML,
+};
+
+function expand(id) {
+  const overlay = document.getElementById('modal-overlay');
+  const content = document.getElementById('modal-content');
+  // Create expanded phone
+  const phone = document.createElement('div');
+  phone.className = 'phone expanded';
+  phone.innerHTML = modals[id];
+  content.innerHTML = '';
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'modal-close';
+  closeBtn.textContent = '✕';
+  closeBtn.onclick = closeAllModals;
+  content.appendChild(closeBtn);
+  content.appendChild(phone);
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeAllModals();
+}
+
+function closeAllModals() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+</script>
+</body>
+</html>
